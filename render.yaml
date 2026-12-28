@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: princess-archives
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: INVITE_CODE
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "10"
+    disk:
+      name: princess-archives-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,8 @@
+.env
+data
+node_modules
+.git
+*.log
+README.md
+.DS_Store
+Thumbs.db
