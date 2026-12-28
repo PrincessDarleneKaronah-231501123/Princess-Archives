@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PRINCESS ARCHIVES — A private, vintage-inspired 2026 friendship scrapbook." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f3ece0" />
+  <title>PRINCESS ARCHIVES — 2026 Edition</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css?v=2.4" />
+</head>
+<body>
+  <!-- Atmospheric ambient light, floating dust motes, film grain & vignette -->
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="dust-layer" id="dustLayer" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Decorative scrapbook margin ephemera with subtle parallax -->
+  <div class="ephemera-layer" id="ephemeraLayer" aria-hidden="true">
+    <div class="deco-polaroid deco-polaroid--tl" data-label="summer '26">
+      <div class="deco-tape"></div>
+    </div>
+    <div class="deco-polaroid deco-polaroid--br" data-label="roll no. 26">
+      <div class="deco-tape"></div>
+    </div>
+    <div class="deco-postmark">
+      <span>EST. 2026<br />PRIVATE<br />EDITION</span>
+    </div>
+    <svg class="deco-sprig deco-sprig--tr" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M160 160 C130 120, 95 90, 28 24" />
+      <path d="M132 126 C140 105, 148 96, 158 92 C148 112, 141 121, 132 126 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M114 108 C92 112, 82 110, 74 104 C92 98, 103 101, 114 108 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M92 86 C98 66, 106 58, 116 54 C108 72, 101 81, 92 86 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M72 68 C52 72, 42 70, 34 64 C52 58, 63 61, 72 68 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M52 48 C56 32, 62 24, 70 20 C64 34, 58 42, 52 48 Z" fill="currentColor" fill-opacity="0.18"/>
+    </svg>
+    <svg class="deco-sprig deco-sprig--bl" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M160 160 C130 120, 95 90, 28 24" />
+      <path d="M132 126 C140 105, 148 96, 158 92 C148 112, 141 121, 132 126 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M114 108 C92 112, 82 110, 74 104 C92 98, 103 101, 114 108 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M92 86 C98 66, 106 58, 116 54 C108 72, 101 81, 92 86 Z" fill="currentColor" fill-opacity="0.18"/>
+      <path d="M72 68 C52 72, 42 70, 34 64 C52 58, 63 61, 72 68 Z" fill="currentColor" fill-opacity="0.18"/>
+    </svg>
+  </div>
+
+  <div class="archive-shell">
+    <header class="masthead is-subtle" id="masthead">
+      <button type="button" class="masthead-brand" id="homeBtn" title="Return to opening letter">
+        <span class="masthead-dot" aria-hidden="true"></span>
+        <span>Princess Archives</span>
+      </button>
+      <span class="masthead-tag">2026 &middot; Members Only</span>
+    </header>
+
+    <!-- Progress Indicator -->
+    <nav class="progress-wrap" id="progressWrap" aria-label="Archive progress">
+      <div class="progress-meta">
+        <span class="progress-chapter" id="progressChapter">Entry 01 of 05</span>
+        <span class="progress-note" id="progressNote">sign the guestbook</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <ol class="progress-steps" id="progressSteps">
+        <li>
+          <button type="button" class="progress-step-btn" data-step="0" aria-label="Opening letter">
+            <span class="progress-pip"></span>
+            <span class="progress-label">Letter</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="1" aria-label="Question 01">
+            <span class="progress-pip"></span>
+            <span class="progress-label">01</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="2" aria-label="Question 02">
+            <span class="progress-pip"></span>
+            <span class="progress-label">02</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="3" aria-label="Question 03">
+            <span class="progress-pip"></span>
+            <span class="progress-label">03</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="4" aria-label="Question 04">
+            <span class="progress-pip"></span>
+            <span class="progress-label">04</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="5" aria-label="Question 05">
+            <span class="progress-pip"></span>
+            <span class="progress-label">05</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step-btn" data-step="6" aria-label="Seal archives">
+            <span class="progress-pip"></span>
+            <span class="progress-label">Seal</span>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <main class="stage">
+      <!-- MEMBERS ONLY INVITE GATE (shown before envelope if invite code is required) -->
+      <section class="invite-gate" id="inviteGate" hidden aria-labelledby="inviteGateHeading">
+        <div class="invite-card">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--tr" aria-hidden="true"></span>
+          <span class="corner corner--bl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+
+          <div class="invite-seal" aria-hidden="true">PA</div>
+          <p class="cover-eyebrow">Private Edition &middot; Members Only</p>
+          <h1 class="invite-title" id="inviteGateHeading">PRINCESS ARCHIVES</h1>
+          <p class="invite-sub">Enter the invitation code to break the seal.</p>
+
+          <form id="inviteForm" class="invite-form" novalidate>
+            <label class="sr-only-input" for="inviteCodeInput">Invitation code</label>
+            <input
+              type="text"
+              id="inviteCodeInput"
+              class="invite-input"
+              placeholder="ENTER INVITE CODE"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="64"
+              required
+            />
+            <button type="submit" class="btn btn-primary invite-submit" id="inviteSubmitBtn">
+              <span id="inviteSubmitText">Unlock the Envelope</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="field-error invite-error" id="inviteError" role="alert" aria-live="polite"></div>
+          </form>
+
+          <p class="invite-footnote">Strictly invite-only &middot; 2026 keepsake</p>
+        </div>
+      </section>
+
+      <!-- STEP 0: CINEMATIC OPENING — A LETTER UNFOLDING -->
+      <section class="step-panel is-active" data-step="0" aria-labelledby="coverHeading">
+        <div class="opening-stage" id="openingStage" hidden>
+          <!-- Closed Aged Parchment Envelope -->
+          <div class="hero-envelope-wrap">
+            <button
+              type="button"
+              class="hero-envelope"
+              id="heroEnvelope"
+              aria-label="Open the Princess Archives envelope"
+            >
+              <div class="env-shadow"></div>
+              <div class="env-back"></div>
+              <div class="env-letter-slip">
+                <span class="env-letter-slip-eyebrow">Private Correspondence</span>
+                <span class="env-letter-slip-title">PRINCESS ARCHIVES</span>
+              </div>
+              <div class="env-front">
+                <div class="env-fold-left"></div>
+                <div class="env-fold-right"></div>
+                <div class="env-fold-bottom"></div>
+              </div>
+              <span class="env-addressee">for someone from my 2026</span>
+              <div class="env-flap-perspective">
+                <div class="env-flap">
+                  <div class="env-flap-outer"></div>
+                  <div class="env-flap-inner"></div>
+                </div>
+              </div>
+              <div class="env-wax-seal" aria-hidden="true">PA</div>
+            </button>
+            <p class="env-hint" id="envHint">Breaking the seal&hellip;</p>
+          </div>
+
+          <!-- Unfolded Letter Sheet -->
+          <div class="unfolded-letter" id="unfoldedLetter">
+            <div class="letter-sheet">
+              <span class="corner corner--tl" aria-hidden="true"></span>
+              <span class="corner corner--tr" aria-hidden="true"></span>
+              <span class="corner corner--bl" aria-hidden="true"></span>
+              <span class="corner corner--br" aria-hidden="true"></span>
+              <div class="sticky-note reveal-item" style="--d: 0.9s;">eyes only &middot; 2026</div>
+
+              <div class="cover-emblem reveal-item" style="--d: 0.18s;" aria-hidden="true">
+                <span>PA</span>
+              </div>
+              <p class="cover-eyebrow reveal-item" style="--d: 0.28s;">Private Edition &middot; Members Only</p>
+              <h1 class="cover-title reveal-item" id="coverHeading" style="--d: 0.4s;">PRINCESS ARCHIVES</h1>
+
+              <div class="rule-ornament reveal-line" aria-hidden="true">
+                <span>&#10022; &nbsp; &#10022; &nbsp; &#10022;</span>
+              </div>
+
+              <div class="letter-message">
+                <p class="reveal-item" style="--d: 0.85s;">
+                  Congratulations on making it into my life this year, side by side.
+                </p>
+                <p class="reveal-item" style="--d: 1.35s;">
+                  We may have had a few shortcomings, or none at all. Either way, here we are.
+                </p>
+                <p class="reveal-item" style="--d: 1.9s;">
+                  Through all the little moments, the chaos, the laughter and everything in between, you became a part of my 2026.
+                </p>
+                <p class="letter-thanks reveal-item" style="--d: 2.5s;">
+                  Thank you.
+                </p>
+              </div>
+
+              <div class="reveal-item" style="--d: 2.9s;">
+                <button type="button" class="btn btn-primary" id="enterBtn">
+                  <span>Enter the Archives</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <div class="reveal-item" style="--d: 3.1s;">
+                <button type="button" class="replay-link" id="replayOpeningBtn">
+                  replay the envelope
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEPS 1–6: THE SCRAPBOOK DOSSIER CARD -->
+      <div class="dossier-card" id="dossierCard" hidden>
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <form id="archiveForm" novalidate>
+          <!-- STEP 1: IDENTIFY YOURSELF -->
+          <section class="step-panel" data-step="1" aria-labelledby="q1Heading">
+            <div class="q-header stagger-1">
+              <div class="q-kicker">
+                <span>Chapter I &middot; Dossier Entry</span>
+                <span class="badge-req">Required</span>
+              </div>
+              <span class="q-margin-note">no aliases, bestie</span>
+            </div>
+
+            <h2 class="q-title stagger-2" id="q1Heading">01. IDENTIFY YOURSELF.</h2>
+            <p class="q-prompt stagger-2">
+              I ain't doing anonymous shi, so better drop your FULL NAME or a name only we'd know. Don't try being mysterious here.
+            </p>
+
+            <div class="archive-input-wrap stagger-3">
+              <label class="sr-only-input" for="nameInput">Full name or nickname only we'd know</label>
+              <input
+                type="text"
+                id="nameInput"
+                name="name"
+                class="archive-input"
+                maxlength="120"
+                autocomplete="name"
+                placeholder="Write your full name (or inside-joke alias)..."
+                required
+              />
+              <div class="input-hint">Press Enter to continue &crarr;</div>
+              <div class="field-error" id="nameError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="step-nav stagger-4">
+              <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Letter</button>
+              <button type="button" class="btn btn-primary" data-nav="next">Next Page &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 2: THE EVIDENCE (PHOTO + INSIDE JOKE / SKIP DEFENSE) -->
+          <section class="step-panel" data-step="2" aria-labelledby="q2Heading">
+            <div class="q-header stagger-1">
+              <div class="q-kicker">
+                <span>Chapter II &middot; Photographic Proof</span>
+                <span class="badge-opt">Evidence</span>
+              </div>
+              <span class="q-margin-note">exhibit A &mdash; handle w/ care</span>
+            </div>
+
+            <h2 class="q-title stagger-2" id="q2Heading">02. THE EVIDENCE.</h2>
+            <p class="q-prompt stagger-2">
+              Drop your favourite picture of us. Go through that gallery. I know there's something in there.
+            </p>
+
+            <div class="polaroid-stage stagger-3" id="photoUploadBranch">
+              <div class="polaroid-frame" id="polaroidFrame">
+                <div class="polaroid-tape" aria-hidden="true"></div>
+                <input
+                  type="file"
+                  id="photoInput"
+                  name="photo"
+                  class="sr-only-input"
+                  accept="image/jpeg,image/png,image/gif,image/webp,image/avif"
+                />
+                <div class="polaroid-window" id="polaroidWindow" role="button" tabindex="0" aria-label="Upload your favourite photo of us">
+                  <img id="polaroidPreview" class="polaroid-preview-img has-film-tint" alt="Your uploaded Polaroid preview" />
+                  <div class="polaroid-drop-ui">
+                    <svg class="polaroid-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2.1l1.2-2h4.4l1.2 2h2.1A2.5 2.5 0 0 1 20 8.5v8.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17V8.5Z" />
+                      <circle cx="12" cy="12.8" r="3.4" />
+                    </svg>
+                    <p class="polaroid-drop-title">Drop your photo here</p>
+                    <p class="polaroid-drop-sub">or tap to browse &middot; max 10 MB</p>
+                  </div>
+                </div>
+
+                <!-- Inside joke caption directly underneath the uploaded image -->
+                <div class="polaroid-chin">
+                  <div class="inside-joke-group" id="insideJokeGroup" hidden>
+                    <label class="inside-joke-label" for="photoCaptionInput">Inside joke only we'd know.</label>
+                    <input
+                      type="text"
+                      id="photoCaptionInput"
+                      name="photoCaption"
+                      class="polaroid-caption-input"
+                      maxlength="400"
+                      placeholder="You know exactly what I'm talking about..."
+                    />
+                  </div>
+                  <span class="polaroid-stamp" id="polaroidStamp">FIG. 01 &middot; PRINCESS ARCHIVES</span>
+                </div>
+              </div>
+
+              <!-- Animated loyal response when photo is uploaded -->
+              <div class="loyal-response" id="loyalResponse" hidden>
+                I appreciate your effort in going through your gallery for this pic. You're a loyal one. 🤎
+              </div>
+
+              <div class="polaroid-actions" id="polaroidActions" hidden>
+                <button type="button" class="btn-mini is-active" id="tintToggleBtn">Film tint: on</button>
+                <button type="button" class="btn-mini" id="replacePhotoBtn">Swap photo</button>
+                <button type="button" class="btn-mini btn-mini--danger" id="removePhotoBtn">Remove</button>
+              </div>
+              <div class="field-error" id="photoError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- Playful skip-defense branch -->
+            <div class="skip-defense-card" id="skipDefenseCard" hidden>
+              <div class="skip-defense-tape" aria-hidden="true"></div>
+              <p class="skip-defense-kicker">Objection Logged &middot; Exhibit Missing</p>
+              <p class="skip-defense-prompt">So you're skipping huh? What's your defense here, homie?</p>
+              <div class="stationery-wrap">
+                <label class="sr-only-input" for="skipReasonInput">Why are you skipping the photo?</label>
+                <textarea
+                  id="skipReasonInput"
+                  name="skipReason"
+                  class="archive-textarea archive-textarea--compact"
+                  maxlength="1500"
+                  rows="4"
+                  placeholder="Be honest... I'm reading every excuse."
+                ></textarea>
+              </div>
+              <div class="field-error" id="skipError" role="alert" aria-live="polite"></div>
+              <div class="skip-defense-actions">
+                <button type="button" class="btn-mini" id="undoSkipBtn">&larr; Wait, I found a pic</button>
+              </div>
+            </div>
+
+            <div class="step-nav stagger-4">
+              <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Back</button>
+              <div class="step-nav-right">
+                <button type="button" class="btn btn-ghost" id="skipPhotoBtn">Skip photo</button>
+                <button type="button" class="btn btn-primary" data-nav="next" id="q2NextBtn">Next Page &rarr;</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3: THE 2026 REVIEW -->
+          <section class="step-panel" data-step="3" aria-labelledby="q3Heading">
+            <div class="q-header stagger-1">
+              <div class="q-kicker">
+                <span>Chapter III &middot; Cinema &amp; Chaos</span>
+                <span class="badge-opt">Long Answer</span>
+              </div>
+              <span class="q-margin-note">rotten tomatoes score?</span>
+            </div>
+
+            <h2 class="q-title stagger-2" id="q3Heading">03. THE 2026 REVIEW.</h2>
+            <p class="q-prompt stagger-2">
+              If 2026 was a movie, what would its title be? And what was your biggest clown moment?
+            </p>
+
+            <div class="stationery-wrap stagger-3">
+              <label class="sr-only-input" for="reviewInput">Your 2026 movie title and biggest clown moment</label>
+              <textarea
+                id="reviewInput"
+                name="review2026"
+                class="archive-textarea"
+                maxlength="4000"
+                rows="6"
+                placeholder="Movie title: ...&#10;&#10;Biggest clown moment: ..."
+              ></textarea>
+            </div>
+            <div class="stationery-footer stagger-3">
+              <span>Ctrl/Cmd + Enter for next page</span>
+              <span id="reviewCount">0 words</span>
+            </div>
+
+            <div class="step-nav stagger-4">
+              <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Back</button>
+              <button type="button" class="btn btn-primary" data-nav="next">Next Page &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 4: SAY IT WITH YOUR CHEST -->
+          <section class="step-panel" data-step="4" aria-labelledby="q4Heading">
+            <div class="q-header stagger-1">
+              <div class="q-kicker">
+                <span>Chapter IV &middot; Unfiltered Dispatch</span>
+                <span class="badge-opt">Long Answer</span>
+              </div>
+              <span class="q-margin-note">safe space (mostly)</span>
+            </div>
+
+            <h2 class="q-title stagger-2" id="q4Heading">04. SAY IT WITH YOUR CHEST.</h2>
+            <p class="q-prompt stagger-2">
+              What's one thing you genuinely want to tell me? Compliment, confession, complaint, appreciation, brutally honest feedback. This is your moment.
+            </p>
+
+            <div class="stationery-wrap stagger-3">
+              <label class="sr-only-input" for="chestInput">What you genuinely want to tell me</label>
+              <textarea
+                id="chestInput"
+                name="sayItWithChest"
+                class="archive-textarea"
+                maxlength="4000"
+                rows="6"
+                placeholder="Don't hold back now..."
+              ></textarea>
+            </div>
+            <div class="stationery-footer stagger-3">
+              <span>Private &mdash; only I can read this</span>
+              <span id="chestCount">0 words</span>
+            </div>
+
+            <div class="step-nav stagger-4">
+              <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Back</button>
+              <button type="button" class="btn btn-primary" data-nav="next">Next Page &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 5: ONE LAST THING -->
+          <section class="step-panel" data-step="5" aria-labelledby="q5Heading">
+            <div class="q-header stagger-1">
+              <div class="q-kicker">
+                <span>Chapter V &middot; The Time Capsule</span>
+                <span class="badge-opt">Long Answer</span>
+              </div>
+              <span class="q-margin-note">see you in 2027</span>
+            </div>
+
+            <h2 class="q-title stagger-2" id="q5Heading">05. ONE LAST THING.</h2>
+            <p class="q-prompt stagger-2">
+              What's one memory with me you hope we never forget, and what's one thing we absolutely HAVE to do together in 2027?
+            </p>
+
+            <div class="stationery-wrap stagger-3">
+              <label class="sr-only-input" for="lastThingInput">A memory to keep forever and a 2027 plan</label>
+              <textarea
+                id="lastThingInput"
+                name="oneLastThing"
+                class="archive-textarea"
+                maxlength="4000"
+                rows="6"
+                placeholder="Memory we can't lose: ...&#10;&#10;2027 non-negotiable: ..."
+              ></textarea>
+            </div>
+            <div class="stationery-footer stagger-3">
+              <span>One more turn to seal your letter</span>
+              <span id="lastThingCount">0 words</span>
+            </div>
+
+            <div class="step-nav stagger-4">
+              <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Back</button>
+              <button type="button" class="btn btn-primary" data-nav="next">Final Letter &rarr;</button>
+            </div>
+          </section>
+
+          <!-- STEP 6: FINAL EXPERIENCE -->
+          <section class="step-panel" data-step="6" aria-labelledby="finalHeading">
+            <div class="final-content" id="preSealView">
+              <div class="final-envelope-scene stagger-1" id="finalEnvelopeScene" aria-hidden="true">
+                <div class="mini-polaroid-peek" id="miniPolaroidPeek">
+                  <img id="miniPolaroidImg" alt="" />
+                </div>
+                <div class="envelope-preview">
+                  <div class="final-envelope-insert">tucked inside &middot; 2026</div>
+                  <div class="envelope-flap"></div>
+                  <div class="envelope-seal">PA</div>
+                  <span class="envelope-to">Sealed By</span>
+                  <span class="envelope-from" id="envelopeSenderName">A Valued Accomplice</span>
+                </div>
+              </div>
+
+              <h2 class="sr-only-input" id="finalHeading">Seal your entry in Princess Archives</h2>
+              <div class="final-copy stagger-2">
+                <p>Your contribution to the archives has been secured.</p>
+                <p>Thank you for being part of my 2026.</p>
+                <p class="signoff">Until another chapter, homie. 🤎</p>
+              </div>
+
+              <div class="stagger-3">
+                <button type="submit" class="btn btn-wax" id="sealBtn">
+                  <span id="sealBtnText">Seal the Archives</span>
+                </button>
+              </div>
+
+              <div class="submit-error" id="submitError" role="alert" aria-live="polite"></div>
+
+              <div class="step-nav stagger-4" style="justify-content: center; border-top: none; padding-top: 10px; margin-top: 12px;">
+                <button type="button" class="btn btn-secondary" data-nav="prev">&larr; Re-read my answers</button>
+              </div>
+            </div>
+
+            <!-- SEALED RECEIPT -->
+            <div class="final-content" id="postSealView" hidden>
+              <div class="sealed-stamp">Sealed &amp; Secured</div>
+              <h2 class="q-title" style="margin-bottom: 10px;">Locked in the vault.</h2>
+              <p class="privacy-reassurance" id="sealedThankYou">
+                Your contribution to the archives has been secured. Thank you for being part of my 2026. Until another chapter, homie. 🤎
+              </p>
+
+              <div class="receipt-box">
+                <div class="receipt-row">
+                  <span class="receipt-label">Dossier No.</span>
+                  <span class="receipt-value" id="receiptCode">PA-26-XXXXXX</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-label">Contributor</span>
+                  <span class="receipt-value" id="receiptName">&mdash;</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-label">Evidence</span>
+                  <span class="receipt-value" id="receiptPhoto">None attached</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-label">Sealed On</span>
+                  <span class="receipt-value" id="receiptDate">&mdash;</span>
+                </div>
+                <div class="receipt-row">
+                  <span class="receipt-label">Access</span>
+                  <span class="receipt-value">Private Vault</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-secondary" id="newEntryBtn">
+                Return to Opening Letter
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Princess Archives &middot; 2026 Private Edition &middot; Strictly confidential</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js?v=2.4"></script>
+</body>
+</html>
