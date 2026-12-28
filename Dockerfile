@@ -14,7 +14,7 @@ ENV DATA_DIR=/data
 
 RUN mkdir -p /data/uploads
 
-VOLUME ["/data"]
+
 EXPOSE 3000
 
 CMD ["node", "server.js"]
